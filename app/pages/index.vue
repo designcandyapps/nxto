@@ -3,12 +3,12 @@ const {data:page}=await useAsyncData('index',()=>queryContent('/').findOne())
 useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,description:page.value.description,ogDescription:page.value.description})
 const prompt=ref(""); //document.querySelector("#prompt");
 onMounted(()=>{
-  setTimeout(function(){
-    alert(document.querySelector("h1"));
+  //setTimeout(function(){
+    //alert(document.querySelector("h1"));
     document.querySelector("h1").innerText="Test";
     prompt.value=document.querySelector("h1").innerText;
     alert("PR: "+prompt.value);
-  },600)
+  //},600)
 });
 </script>
 
@@ -32,10 +32,9 @@ export default{
   },
   methods:{
     async send(){
-      alert(prompt.value);
+      //alert(prompt.value);
       //console.log
-      alert(data.message.content);
-
+      //alert(data.message.content);
       const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:document.querySelector("#prompt").value})});
       const data=await response.json();
       this.response=data.reply;
