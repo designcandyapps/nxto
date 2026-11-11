@@ -1,10 +1,11 @@
 <script setup lang="ts">
 const {data:page}=await useAsyncData('index',()=>queryContent('/').findOne())
 useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,description:page.value.description,ogDescription:page.value.description})
-const prompt=document.querySelector("#prompt").value;
+const prompt=ref(""); //document.querySelector("#prompt");
 onMounted(()=>{
   setTimeout(function(){
-    alert(prompt);
+    prompt.value=document.getElementById("tr").innerText;
+    alert(prompt.value);
   },600)
 });
 </script>
