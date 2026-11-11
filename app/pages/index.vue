@@ -1,13 +1,12 @@
 <script setup lang="ts">
 const {data:page}=await useAsyncData('index',()=>queryContent('/').findOne())
 useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,description:page.value.description,ogDescription:page.value.description})
-const prompt=ref(""); //document.querySelector("#prompt");
+const promptv=ref(""); //document.querySelector("#prompt");
 onMounted(()=>{
   //setTimeout(function(){
-    //alert(document.querySelector("h1"));
     document.querySelector("h1").innerText="Test";
-    prompt.value=document.querySelector("h1").innerText;
-    alert("PR: "+prompt.value);
+    promptv.value=document.querySelector("h1").innerText;
+    alert("PR: "+promptv.value);
   //},600)
 });
 </script>
@@ -25,17 +24,12 @@ onMounted(()=>{
 <script lang="ts">
 export default{
   data(){return{prompt:"",response:null}},
-  mounted(){
-    //setTimeout(function(){
-      this.send()
-    //},1300)
-  },
+  mounted(){this.send()},
   methods:{
     async send(){
       //alert(prompt.value);
-      //console.log
-      //alert(data.message.content);
-      const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:document.querySelector("#prompt").value})});
+      //console.log(data.message.content);
+      const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:document.querySelector("#promptv").value})});
       const data=await response.json();
       this.response=data.reply;
       alert("RES01: "+JSON.stringify(data));
