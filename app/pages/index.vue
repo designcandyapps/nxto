@@ -6,7 +6,7 @@ onMounted(()=>{
   //setTimeout(function(){
     document.querySelector("h1").innerText="Test";
     prompt.value=document.querySelector("h1").innerText;
-    alert("PR: "+prompt.value);
+    //alert("PR: "+prompt.value);
   //},600)
 });
 </script>
@@ -16,7 +16,7 @@ onMounted(()=>{
     <template #title><MDC :value="page.hero.title" /></template><MDC :value="page.hero.code" class="prose prose-primary dark:prose-invert mx-auto" />
   </ULandingHero>
   <span class="g">
-    <input id="prompt" v-model="prompt" style="border:2px solid red;">
+    <input id="prompt" v-model="prompt" style="border:12px solid red;">
     <span id="response" v-if="response">{{response}}</span>
   </span>
 </template>
@@ -27,7 +27,6 @@ export default{
   mounted(){this.send()},
   methods:{
     async send(){
-      //alert(prompt.value);
       //console.log(data.message.content);
       const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:document.querySelector("#prompt").value})});
       const data=await response.json();
