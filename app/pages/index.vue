@@ -11,13 +11,13 @@ onMounted(()=>{
 </script>
 
 <template>
+  <span class="g">
+    <input id="prompt" v-model="prompt" style="border:2px solid red;">
+    <span id="response" v-if="response">{{response}}</span>
+  </span>
   <ULandingHero v-if="page.hero" v-bind="page.hero">
     <template #title><MDC :value="page.hero.title" /></template><MDC :value="page.hero.code" class="prose prose-primary dark:prose-invert mx-auto" />
   </ULandingHero>
-  <span class="g">
-    <input id="prompt" v-model="prompt" style="border:2px solid red;">
-    <span id="response" v-if="response" style="border:2px solid blue;">{{response}}</span>
-  </span>
 </template>
 
 <script lang="ts">
@@ -33,10 +33,10 @@ export default{
       const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:document.querySelector("#prompt").value})});
       const data=await response.json();
       this.response=data.reply;
+      console.log(data.message.content);
       alert("RES01: "+JSON.stringify(data));
       //alert("RES01a: "+this.response);
-      //console.log(data.message.content);
-      document.querySelector("#h1n").innerText=this.response;
+      //document.querySelector("#h1n").innerText=this.response;
     },
   },
 }
