@@ -12,11 +12,10 @@ useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,des
 </script>
 
 <template>
-  <span id="response" v-if="response" style="border:2px solid green;">{{response}}</span>
-  <!--span class="zg">
+  <span class="g">
     <input id="prompt" v-model="prompt" style="border:2px solid red;">
     <span id="response" v-if="response">{{response}}</span>
-  </span-->
+  </span>
   <ULandingHero v-if="page.hero" v-bind="page.hero">
     <template #title><MDC :value="page.hero.title" /></template><MDC :value="page.hero.code" class="prose prose-primary dark:prose-invert mx-auto" />
   </ULandingHero>
