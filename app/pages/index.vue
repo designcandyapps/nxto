@@ -3,9 +3,9 @@ const {data:page}=await useAsyncData('index',()=>queryContent('/').findOne())
 useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,description:page.value.description,ogDescription:page.value.description})
 onMounted(()=>{
   //setTimeout(function(){
-    const prompt=document.querySelector("#prompt");
-    document.querySelector("h1").innerText="Test";
-    prompt.value=document.querySelector("h1").innerText;
+    //const prompt=document.querySelector("#prompt");
+    //document.querySelector("h1").innerText="Test";
+    //prompt.value=document.querySelector("h1").innerText;
     //alert("PR: "+prompt.value);
   //},600)
 });
@@ -13,7 +13,7 @@ onMounted(()=>{
 
 <template>
   <span class="g">
-    <input id="prompt" v-model="prompt" style="border:12px solid red;">
+    <input id="prompt" v-model="prompt" style="border:2px solid red;">
     <span id="response" v-if="response">{{response}}</span>
   </span>
   <ULandingHero v-if="page.hero" v-bind="page.hero">
