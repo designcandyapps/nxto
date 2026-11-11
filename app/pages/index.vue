@@ -27,12 +27,12 @@ export default{
   mounted(){this.send()},
   methods:{
     async send(){
-      //console.log(data.message.content);
       const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:document.querySelector("#prompt").value})});
       const data=await response.json();
       this.response=data.reply;
-      alert("RES01: "+JSON.stringify(data));
+      //alert("RES01: "+JSON.stringify(data));
       //alert("RES01a: "+this.response);
+      //console.log(data.message.content);
       //document.querySelector("#h1n").innerText=this.response;
     },
   },
