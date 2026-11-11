@@ -2,13 +2,13 @@
 const {data:page}=await useAsyncData('index',()=>queryContent('/').findOne())
 useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,description:page.value.description,ogDescription:page.value.description})
 const prompt=ref(""); //document.querySelector("#prompt");
-//onMounted(()=>{
+onMounted(()=>{
   //setTimeout(function(){
     document.getElementById("tr").innerText="Test";
     prompt.value=document.getElementById("tr").innerText;
     alert(prompt.value);
   //},600)
-//});
+});
 </script>
 
 <template>
