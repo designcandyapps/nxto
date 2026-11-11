@@ -2,10 +2,10 @@
 const {data:page}=await useAsyncData('index',()=>queryContent('/').findOne())
 useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,description:page.value.description,ogDescription:page.value.description})
 onMounted(()=>{
-  //setTimeout(function(){
+  setTimeout(function(){
     const prompt=document.querySelector("#prompt").value;
     alert("PROMPT: "+prompt);
-  //},600)
+  },600)
 });
 </script>
 
@@ -23,9 +23,9 @@ onMounted(()=>{
 export default{
   data(){return{prompt:"",response:null}},
   mounted(){
-    //setTimeout(function(){
+    setTimeout(function(){
       this.send()
-    //},300)
+    },1300)
   },
   methods:{
     async send(){
