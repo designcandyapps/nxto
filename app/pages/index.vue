@@ -12,13 +12,13 @@ onMounted(()=>{
 </script>
 
 <template>
-  <ULandingHero v-if="page.hero" v-bind="page.hero">
-    <template #title><MDC :value="page.hero.title" /></template><MDC :value="page.hero.code" class="prose prose-primary dark:prose-invert mx-auto" />
-  </ULandingHero>
   <span class="g">
     <input id="prompt" v-model="prompt" style="border:12px solid red;">
     <span id="response" v-if="response">{{response}}</span>
   </span>
+  <ULandingHero v-if="page.hero" v-bind="page.hero">
+    <template #title><MDC :value="page.hero.title" /></template><MDC :value="page.hero.code" class="prose prose-primary dark:prose-invert mx-auto" />
+  </ULandingHero>
 </template>
 
 <script lang="ts">
