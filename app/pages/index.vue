@@ -13,7 +13,7 @@ onMounted(()=>{
 
 <template>
   <ULandingHero v-if="page.hero" v-bind="page.hero">
-    <span class="g"><h1>Headline</h1>
+    <span class="g">
       <input id="prompt" v-model="prompt" style="border:2px solid red;">
 <span id="response" v-if="response">{{response}}</span>
     </span>
