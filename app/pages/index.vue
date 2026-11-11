@@ -1,12 +1,12 @@
 <script setup lang="ts">
 const {data:page}=await useAsyncData('index',()=>queryContent('/').findOne())
 useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,description:page.value.description,ogDescription:page.value.description})
-const promptv=ref(""); //document.querySelector("#prompt");
+const prompt=ref(""); //document.querySelector("#prompt");
 onMounted(()=>{
   //setTimeout(function(){
     document.querySelector("h1").innerText="Test";
-    promptv.value=document.querySelector("h1").innerText;
-    alert("PR: "+promptv.value);
+    prompt.value=document.querySelector("h1").innerText;
+    alert("PR: "+prompt.value);
   //},600)
 });
 </script>
@@ -29,7 +29,7 @@ export default{
     async send(){
       //alert(prompt.value);
       //console.log(data.message.content);
-      const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:document.querySelector("#promptv").value})});
+      const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:document.querySelector("#prompt").value})});
       const data=await response.json();
       this.response=data.reply;
       alert("RES01: "+JSON.stringify(data));
