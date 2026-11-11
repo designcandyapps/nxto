@@ -1,22 +1,22 @@
 <script setup lang="ts">
 const {data:page}=await useAsyncData('index',()=>queryContent('/').findOne())
 useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,description:page.value.description,ogDescription:page.value.description})
+const prompt=document.querySelector("#prompt").value;
 onMounted(()=>{
   setTimeout(function(){
-    const prompt=document.querySelector("#prompt").value;
-    alert("PROMPT: "+prompt);
+    alert(prompt);
   },600)
 });
 </script>
 
 <template>
   <ULandingHero v-if="page.hero" v-bind="page.hero">
-    <span class="g">
-      <input id="prompt" v-model="prompt" style="border:2px solid red;">
-<span id="response" v-if="response">{{response}}</span>
-    </span>
     <template #title><MDC :value="page.hero.title" /></template><MDC :value="page.hero.code" class="prose prose-primary dark:prose-invert mx-auto" />
   </ULandingHero>
+  <span class="g">
+    <input id="prompt" v-model="prompt" style="border:2px solid red;">
+    <span id="response" v-if="response" style="border:2px solid blue;">{{response}}</span>
+  </span>
 </template>
 
 <script lang="ts">
