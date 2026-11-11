@@ -3,11 +3,11 @@ const {data:page}=await useAsyncData('index',()=>queryContent('/').findOne())
 useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,description:page.value.description,ogDescription:page.value.description})
 const prompt=ref(""); //document.querySelector("#prompt");
 onMounted(()=>{
-  //setTimeout(function(){
-    //document.getElementById("tr").innerText="Test";
-    //prompt.value=document.getElementById("tr").innerText;
-    //alert(prompt.value);
-  //},600)
+  setTimeout(function(){
+    document.getElementById("tr").innerText="Test";
+    prompt.value=document.getElementById("tr").innerText;
+    alert(prompt.value);
+  },300)
 });
 </script>
 
@@ -31,10 +31,11 @@ export default{
   },
   methods:{
     async send(){
-      const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:document.querySelector("#prompt").value})});
+      const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:document.querySelector("#prompt").value})});
+      alert(prompt.value);
       const data=await response.json();
-      //console.log(data.message.content);
-      alert(data.reply);
+      //console.log
+      alert(data.message.content);
       this.response=data.reply;
       alert("RES01: "+JSON.stringify(data));
       //alert("RES01a: "+this.response);
