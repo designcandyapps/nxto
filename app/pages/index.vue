@@ -24,7 +24,9 @@ useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,des
 <script lang="ts">
 export default{
   data(){return{prompt:"",response:null}},
-  mounted(){this.send()},
+  mounted(){
+    //this.send()
+  },
   methods:{
     async send(){
       const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:document.querySelector("#prompt").value})});
