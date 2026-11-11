@@ -4,9 +4,9 @@ useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,des
 const prompt=ref(""); //document.querySelector("#prompt");
 onMounted(()=>{
   //setTimeout(function(){
-    document.getElementById("tr").innerText="Test";
-    prompt.value=document.getElementById("tr").innerText;
-    alert(prompt.value);
+    //document.getElementById("tr").innerText="Test";
+    //prompt.value=document.getElementById("tr").innerText;
+    //alert(prompt.value);
   //},600)
 });
 </script>
@@ -31,10 +31,11 @@ export default{
   },
   methods:{
     async send(){
-      const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:document.querySelector("h1").innerText})});
+      const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:document.querySelector("#prompt").value})});
       const data=await response.json();
+      //console.log(data.message.content);
+      alert(data.reply);
       this.response=data.reply;
-      console.log(data.message.content);
       alert("RES01: "+JSON.stringify(data));
       //alert("RES01a: "+this.response);
       //document.querySelector("#h1n").innerText=this.response;
