@@ -1,14 +1,13 @@
 <script setup lang="ts">
-const {data:page}=await useAsyncData('index',()=>queryContent('/').findOne());
-useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,description:page.value.description,ogDescription:page.value.description});
-//onMounted(()=>{
+const {data:page}=await useAsyncData('index',()=>queryContent('/').findOne())
+useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,description:page.value.description,ogDescription:page.value.description})
+onMounted(()=>{
   //setTimeout(function(){
-    //const prompt=document.querySelector("#prompt");
-    //document.querySelector("h1").innerText="Test";
-    //prompt.value=document.querySelector("h1").innerText;
-    //alert("PR: "+prompt.value);
+    const prompt=document.querySelector("#prompt");
+    document.querySelector("h1").innerText="Test";
+    prompt.value=document.querySelector("h1").innerText;
   //},600)
-//});
+});
 </script>
 
 <template>
@@ -24,9 +23,7 @@ useSeoMeta({titleTemplate:'',title:page.value.title,ogTitle:page.value.title,des
 <script lang="ts">
 export default{
   data(){return{prompt:"",response:null}},
-  mounted(){
-    //this.send()
-  },
+  mounted(){this.send()},
   methods:{
     async send(){
       const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:document.querySelector("#prompt").value})});
@@ -35,7 +32,6 @@ export default{
       //alert("RES01: "+JSON.stringify(data));
       //alert("RES01a: "+this.response);
       //console.log(data.message.content);
-      //document.querySelector("#h1n").innerText=this.response;
     },
   },
 }
